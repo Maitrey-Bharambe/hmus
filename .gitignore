@@ -1,0 +1,23 @@
+# --- Build Artifacts ---
+out/
+bin/
+*.class
+sources.txt
+build.log
+
+# --- IDE Metadata ---
+.project
+.classpath
+.settings/
+.idea/
+*.iml
+*.iws
+
+# --- OS Specific ---
+Thumbs.db
+.DS_Store
+
+# --- Project Assets ---
+# We keep assets/hero_banner.png as it is part of the docs
+# but we could ignore dashboard.png if it's a local test, 
+# but for now we let users decide. 

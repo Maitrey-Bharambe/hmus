@@ -1,148 +1,118 @@
-# HMUS — Hybrid Memory Universe Simulator
+<div align="center">
+  <img src="assets/hero_banner.png" alt="HMUS Hero Banner" width="800">
 
-A high-fidelity Dynamic Memory Management Simulator in Java combining
-Segmentation + Paging into a unified, interactive system.
+  # 🌌 HMUS — Hybrid Memory Universe Simulator
+  
+  **A high-fidelity, interactive simulator for modern Operating System Memory Management.**
+  
+  [![Java Version](https://img.shields.io/badge/Java-17%2B-blue.svg?style=for-the-badge&logo=java)](https://www.oracle.com/java/)
+  [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+  [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-orange.svg?style=for-the-badge)](https://github.com/Maitrey-Bharambe/hmus)
 
----
+  ---
 
-## Features
+  *Combining Segmentation and Paging into a unified, glassmorphic visual experience.*
+</div>
 
-### Memory Management Engine
-- **Segmentation** — Code, Heap, Stack segments per process
-- **Paging** — each segment divided into fixed 256-byte pages
-- **Combined Segmentation + Paging** — full logical address translation
-- **Page Replacement Algorithms** — FIFO, LRU, Optimal (switchable live)
-- **Segment fault & Page fault handling**
+## 📑 Overview
 
-### Simulation Engine
-- Java threads simulate concurrent process execution
-- Process lifecycle: spawn, run, terminate
-- Process personality types: SYSTEM, GAMING, EDITOR, CRITICAL
-- Scenarios: Normal, Heavy Load, Thrashing
+HMUS (Hybrid Memory Universe Simulator) is a Java-based educational tool designed to visualize the complexities of **Hybrid Memory Management**. It provides a real-time, threaded simulation of process lifecycles, address translations, and page replacement strategies.
 
-### UI (Java Swing)
-- **RAM Grid** — 64 frames, color-coded per process, fault flash animation
-- **Address Translation Log** — step-by-step logical→physical translation
-- **Process Panel** — segment bars (Code/Heap/Stack) with resident ratio
-- **Disk Panel** — evicted pages in virtual memory / swap space
-- **Performance Dashboard** — faults, hit ratio, utilization, fragmentation + sparkline chart
+## 🖼️ Visual Dashboard
 
----
+> [!NOTE]
+> **Developer Setup:** To see the live preview below, please ensure you have saved the screenshot as `assets/dashboard.png`.
 
-## Requirements
-
-- Java 17 or later (uses switch expressions)
-- No external libraries required
+<div align="center">
+  <img src="assets/dashboard.png" alt="HMUS Dashboard Preview" width="900" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+  <p><i>The "Shiny Blue Glass" dashboard in action during a Thrashing scenario.</i></p>
+</div>
 
 ---
 
-## Build & Run
+## 🚀 Key Features
 
-### Option 1: Using the build script (Linux/macOS)
+### 🧠 Advanced MMU Engine
+- **Hybrid Paging + Segmentation** — Full logical-to-physical address translation pipeline.
+- **Dynamic Segments** — Each process manages its own `Code`, `Heap`, and `Stack`.
+- **Intelligent Paging** — 256-byte fixed pages with full fault handling.
+- **Live Algorithm Hot-Swap** — Switch between **FIFO**, **LRU**, and **Optimal** algorithms on the fly.
+
+### 🌐 Simulation Ecosystem
+- **Process Personalities** — Different memory patterns for `GAMING`, `EDITOR`, `SYSTEM`, and `CRITICAL` tasks.
+- **Load Scenarios** — Experience `Heavy Load` and `Thrashing` effects in real-time.
+- **Threaded Execution** — Asynchronous simulation loop ensures a smooth 60fps UI.
+
+### 💎 Premium Interface
+- **Animated RAM Grid** — 64 physical frames with color-coded process allocation and fault "flash" alerts.
+- **Logical Pipeline Log** — Step-by-step breakdown of every memory access.
+- **Sparkline Metrics** — Real-time performance tracking (Faults, Hit Ratio, RAM Load).
+
+---
+
+## 🛠️ Installation & Run Guide
+
+To get started with HMUS, follow these simple steps:
+
+### 1. Prerequisites
+- **Java Development Kit (JDK) 17** or higher.
+- A terminal (PowerShell, CMD, or Bash).
+
+### 2. Launching the Simulator
+
+#### 💻 Windows (Recommended)
+Simply run the provided batch script from the project root:
+```powershell
+.\build.bat
+```
+
+#### 🍎 Linux / macOS
+Grant execution permissions and run the shell script:
 ```bash
 chmod +x build.sh
 ./build.sh
 ```
 
-### Option 2: Manual compilation (all platforms)
-```bash
-# Create output directory
+#### ⌨️ Manual Compilation
+If you prefer to compile manually from the source:
+```powershell
+# Create output folder
 mkdir out
 
-# Compile (from project root)
-javac -d out -sourcepath src $(find src -name "*.java")
-
-# Run
-java -cp out hmus.Main
-```
-
-### Option 3: Windows batch
-```cmd
-mkdir out
+# Compile all source files
 dir /s /b src\*.java > sources.txt
 javac -d out -sourcepath src @sources.txt
+
+# Launch the simulator
 java -cp out hmus.Main
 ```
 
-### Option 4: IntelliJ IDEA / Eclipse
-1. Open the project root as a new Java project
-2. Mark `src/` as the Sources Root
-3. Run `hmus.Main`
+---
+
+## 🕹️ Simulation Controls
+
+| Control | Description |
+| :--- | :--- |
+| **▶️ Resume / ⏸️ Pause** | Toggle the simulation tick engine. |
+| **⏩ Step** | Advance exactly one tick for granular debugging. |
+| **➕ Spawn** | Manually inject a process of a specific personality type. |
+| **🕵️ Probe** | Interactively translate a logical address for any active process. |
+| **📊 Inspect** | View detailed segment tables and page tables for a selected PID. |
 
 ---
 
-## Project Structure
+## 🏗️ Architecture Stack
 
-```
-HMUS/
-├── src/
-│   └── hmus/
-│       ├── Main.java                        ← Entry point
-│       ├── core/
-│       │   ├── Page.java                    ← Virtual page
-│       │   ├── Frame.java                   ← Physical RAM frame
-│       │   ├── Segment.java                 ← Memory segment (Code/Heap/Stack)
-│       │   ├── PageTable.java               ← Page → Frame mapping
-│       │   ├── SegmentTable.java            ← Segment number → Segment
-│       │   ├── Process.java                 ← Process with personality
-│       │   ├── AddressTranslation.java      ← Translation result + steps
-│       │   └── MemoryManager.java           ← MMU kernel (FIFO/LRU/OPT)
-│       ├── simulation/
-│       │   └── SimulationEngine.java        ← Threaded simulation loop
-│       ├── analytics/
-│       │   └── StatsCollector.java          ← Time-series stats + export
-│       └── ui/
-│           ├── MainWindow.java              ← Main Swing window
-│           ├── RAMPanel.java                ← Animated frame grid
-│           ├── ProcessPanel.java            ← Process + segment view
-│           ├── DiskPanel.java               ← Virtual memory / swap
-│           ├── TranslationLogPanel.java     ← Step-by-step translation log
-│           └── DashboardPanel.java          ← Metrics + sparkline
-├── build.sh                                 ← Build & run script (Linux/macOS)
-└── README.md
-```
+| Module | Core Responsibility |
+| :--- | :--- |
+| **`hmus.core`** | Memory models: Page, Frame, Segment, Pagetable, MMU. |
+| **`hmus.engine`** | Threaded simulation loop and process lifecycle management. |
+| **`hmus.ui`** | High-performance Swing implementation with custom "Blue Glass" theme. |
+| **`hmus.analytics`** | Time-series data collection for live dashboard stats. |
 
 ---
 
-## Controls
-
-| Control        | Action                                           |
-|----------------|--------------------------------------------------|
-| Pause / Resume | Pause or resume simulation ticks                 |
-| Step >         | Advance exactly one tick (for step-by-step mode) |
-| + Process      | Manually spawn a process of chosen type          |
-| Algorithm      | Switch replacement algorithm live (FIFO/LRU/OPT) |
-| Scenario       | Switch simulation load scenario                  |
-| Export Log     | Save full simulation log to a text file          |
-
----
-
-## Address Translation (Step-by-Step)
-
-```
-Logical Address: (segmentNumber=1, offset=512)
-  -> SEGMENT LOOKUP    SegmentTable[1]
-  -> SEGMENT FOUND     "Heap" base=0x10000 limit=1536
-  -> PAGING            page=2 offset=0  (512 / 256)
-  -> PAGE HIT          Frame 17 (cached)    [or PAGE FAULT -> evict -> load]
-  -> PHYSICAL ADDR     0x011000  (frame 17 * 256 + 0)
-```
-
----
-
-## OS Concepts Demonstrated
-
-| Concept                  | Where                                  |
-|--------------------------|----------------------------------------|
-| Segmentation             | Segment.java, SegmentTable.java        |
-| Paging                   | Page.java, PageTable.java              |
-| Combined Seg + Paging    | MemoryManager.translate()              |
-| Page Fault Handling      | MemoryManager.allocateFrame/evict()    |
-| FIFO Replacement         | MemoryManager.evict() case FIFO        |
-| LRU Replacement          | MemoryManager.evict() case LRU         |
-| Optimal Approximation    | MemoryManager.evict() case OPTIMAL     |
-| Virtual Memory / Swap    | MemoryManager.DiskPage, DiskPanel      |
-| Process Isolation        | Each process has its own SegmentTable  |
-| Thrashing                | SimulationEngine THRASHING mode        |
-| Intelligent Allocation   | SimulationEngine.intelligentAllocation |
-| Multithreading           | SimulationEngine (ScheduledExecutor)   |
+<div align="center">
+  Built with ❤️ for the OS Lab Presentation.<br>
+  <b>HMUS v2.0 — The Future of Memory Visualization.</b>
+</div>
